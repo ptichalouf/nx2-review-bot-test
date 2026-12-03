@@ -18,4 +18,15 @@ class Wallet {
     }
     return false;
   }
+
+  /// The balance in cents, rounded.
+  int balanceInCents() {
+    return (this.balance * 100).round();
+  }
+
+  /// Adds money, but from the other wallet.
+  void addFrom(Wallet other, double amount) {
+    other.balance = other.balance - amount;
+    this.balance = this.balance + amount;
+  }
 }
