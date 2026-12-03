@@ -29,4 +29,13 @@ class Wallet {
     other.balance = other.balance - amount;
     this.balance = this.balance + amount;
   }
+
+  /// The average balance over a list of wallets.
+  double averageBalance(List<Wallet> wallets) {
+    var total = 0.0;
+    for (final w in wallets) {
+      total = total + w.balance;
+    }
+    return total / wallets.length;
+  }
 }
